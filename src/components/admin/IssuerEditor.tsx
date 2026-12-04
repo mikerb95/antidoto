@@ -59,6 +59,7 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
     <form action={action} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <Section
         title="Título del certificado"
+        data-guide="certificado-titulo"
         intro="Lo llevan los certificados de todas las empresas que no pusieron un título propio. Por ley, una capacitación corta solo da constancia de participación; con la leyenda legal encendida, los dos títulos son válidos."
       >
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -101,6 +102,7 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
 
       <Section
         title="Licencia en Seguridad y Salud en el Trabajo"
+        data-guide="certificado-licencia"
         intro="Es lo que más respaldo le da al certificado. Copia los datos tal como aparecen en la resolución de la Secretaría de Salud."
       >
         <Grid>
@@ -125,6 +127,7 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
 
       <Section
         title="Quién firma por Antídoto"
+        data-guide="certificado-firma"
         intro="Se suma a la firma que cada empresa ponga en su certificado. Lo más serio es que firme el profesional en SST con su propia licencia."
       >
         <Grid>
@@ -188,6 +191,7 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
 
       <Section
         title="Leyenda legal"
+        data-guide="certificado-leyenda"
         intro="Una línea pequeña al pie de la hoja. Aclara que es educación informal (no da título) y que sirve como evidencia para el sistema de SST de la empresa. Protege a Antídoto ante una auditoría."
       >
         <Field label="Texto" error={fieldError("legalNote")} hint={`${legalNote.length} de ${ISSUER_LIMITS.legalNote} caracteres`}>
@@ -210,7 +214,7 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
       </Section>
 
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <button type="submit" disabled={pending} aria-busy={pending} className="btn-filled" style={{ ...filledButton, height: 46, opacity: pending ? 0.7 : 1 }}>
+        <button type="submit" data-guide="certificado-guardar" disabled={pending} aria-busy={pending} className="btn-filled" style={{ ...filledButton, height: 46, opacity: pending ? 0.7 : 1 }}>
           {pending ? "Guardando…" : "Guardar"}
         </button>
         <span style={{ fontSize: 12.5, color: colors.muted }}>Vale para todas las empresas y todas las actividades.</span>
@@ -221,9 +225,9 @@ export default function IssuerEditor({ initial }: { initial: IssuerConfig }) {
 
 const input = (invalid: boolean): CSSProperties => ({ ...fieldInput, height: 44, fontSize: 14, borderColor: invalid ? colors.danger : colors.border });
 
-function Section({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+function Section({ title, intro, "data-guide": guide, children }: { title: string; intro: string; "data-guide"?: string; children: ReactNode }) {
   return (
-    <section style={{ ...card, display: "flex", flexDirection: "column", gap: 14 }}>
+    <section data-guide={guide} style={{ ...card, display: "flex", flexDirection: "column", gap: 14 }}>
       <div>
         <h3 style={{ ...calSans, fontSize: 17, margin: 0, color: colors.ink, fontWeight: 400 }}>{title}</h3>
         <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: 1.55, color: colors.inkSoft, maxWidth: 720 }}>{intro}</p>

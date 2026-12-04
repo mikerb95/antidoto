@@ -83,6 +83,16 @@ export default function GuideGlyph({ id }: { id: string }) {
           </g>
         </svg>
       );
+    case "certificados":
+      return (
+        <span className={s.gPop} style={{ display: "flex" }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9.5" fill="#E3F6FC" stroke="#3BC8F3" strokeWidth="2" strokeDasharray="2.2 2.2" />
+            <circle cx="12" cy="12" r="5.8" fill="#fff" stroke="#1C99CA" strokeWidth="1.6" />
+            <path d="M9.5 12.2l1.8 1.8 3.4-3.6" stroke="#0C5C7D" strokeWidth="2" />
+          </svg>
+        </span>
+      );
     default:
       return (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3BC8F3" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

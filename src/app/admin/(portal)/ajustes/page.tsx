@@ -8,6 +8,7 @@ import { filledButton, tabButton, tabButtonActive } from "@/lib/styles";
 import type { AdminUser } from "@/lib/auth";
 import PortalUsersPanel from "@/components/admin/users/PortalUsersPanel";
 import IssuerEditor from "@/components/admin/IssuerEditor";
+import GuideHelp from "@/components/admin/guide/GuideHelp";
 import CertificateSheet from "@/components/report/CertificateSheet";
 import { getIssuerConfig } from "@/lib/issuer-data";
 import { DEFAULT_CERTIFICATE } from "@/lib/certificate-config";
@@ -36,7 +37,10 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <h1 style={{ ...calSans, fontSize: 28, margin: "0 0 20px 0", color: colors.ink }}>Ajustes</h1>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 20px 0" }}>
+        <h1 style={{ ...calSans, fontSize: 28, margin: 0, color: colors.ink }}>Ajustes</h1>
+        <GuideHelp />
+      </div>
 
       <div style={{ display: "flex", gap: 8, marginBottom: 26, flexWrap: "wrap" }}>
         {TABS.map((t) => (
@@ -46,12 +50,15 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
             className={active === t.key ? "btn-tab-active" : "btn-tab"}
             style={{
               ...(active === t.key ? tabButtonActive : tabButton),
+              position: "relative",
               padding: "10px 18px",
               fontSize: 13.5,
               color: active === t.key ? colors.accentDark : colors.muted,
             }}
           >
             {t.label}
+            {/* La guía ilumina esta pestaña: la marca va en un calco del mismo tamaño. */}
+            {t.key === "certificado" && <span aria-hidden data-guide="ajustes-certificado" style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />}
           </Link>
         ))}
       </div>
@@ -117,7 +124,7 @@ async function CertificateTab() {
   const issuer = await getIssuerConfig();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <section style={{ background: "#fff", borderRadius: 18, padding: 22, boxShadow: colors.cardShadowSmall, display: "flex", flexDirection: "column", gap: 12 }}>
+      <section data-guide="certificado-muestra" style={{ background: "#fff", borderRadius: 18, padding: 22, boxShadow: colors.cardShadowSmall, display: "flex", flexDirection: "column", gap: 12 }}>
         <div>
           <h3 style={{ ...calSans, fontSize: 17, margin: 0, color: colors.ink, fontWeight: 400 }}>Así se ve</h3>
           <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: 1.55, color: colors.inkSoft }}>

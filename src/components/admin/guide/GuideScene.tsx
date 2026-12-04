@@ -744,6 +744,110 @@ function draw(scene: SceneId, guideId: string, label?: string): ReactNode {
           </span>
         </>
       );
+
+    // --- Certificado (guía "certificados", 2026-12-04) ---
+
+    case "titulo":
+      return (
+        <>
+          <span className={s.label} style={{ left: 22, top: 14 }}>
+            Título del certificado
+          </span>
+          <Card x={22} y={34} w={136} h={34} className={s.dim} style={{ display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: "#3C5560" }}>
+            Certificado
+          </Card>
+          <Card x={166} y={34} w={136} h={34} className={s.picked} style={{ display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: "#0C5C7D" }}>
+            Constancia
+          </Card>
+          <Ripple x={234} y={51} />
+          <Abs x={22} y={86} w={280} className={s.after} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: 1.6, color: "#1C99CA" }}>CONSTANCIA DE PARTICIPACIÓN</span>
+            <span className={s.ln} style={{ width: "55%" }} />
+          </Abs>
+          <Cursor x={234} y={51} />
+        </>
+      );
+
+    case "licencia":
+      return (
+        <>
+          <span className={s.label} style={{ left: 20, top: 14 }}>
+            Resolución
+          </span>
+          <Card x={20} y={32} w={160} h={36} style={{ border: "2px solid #3BC8F3", display: "flex", alignItems: "center", padding: "0 10px", fontSize: 13, fontWeight: 600 }}>
+            <span className={s.type} style={{ whiteSpace: "nowrap" }}>
+              36081-2026
+            </span>
+            <span className={s.caret} />
+          </Card>
+          <span className={s.label} style={{ left: 20, top: 80 }}>
+            Secretaría de Salud
+          </span>
+          <Abs x={20} y={98} w={150}>
+            <span className={s.ln} />
+          </Abs>
+          <Abs x={200} y={18} w={96} h={96} className={s.seal}>
+            <svg width="96" height="96" viewBox="-50 -50 100 100">
+              <circle r="46" fill="#E3F6FC" stroke="#1C99CA" strokeWidth="2" />
+              <path id="guide-seal-ring" d="M 0 -35 A 35 35 0 1 1 0 35 A 35 35 0 1 1 0 -35" fill="none" />
+              <text fontSize="8.4" fontWeight="700" fill="#0C5C7D">
+                <textPath href="#guide-seal-ring" textLength={214} lengthAdjust="spacing">
+                  LICENCIA SST · RES. 36081-2026 ·
+                </textPath>
+              </text>
+              <circle r="27" fill="#fff" stroke="#1C99CA" strokeWidth="2" />
+              <path d="M-11 1 L-3 9 L12 -7" fill="none" stroke="#0C5C7D" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Abs>
+        </>
+      );
+
+    case "firma":
+      return (
+        <>
+          <Card x={40} y={10} w={244} h={112} />
+          <svg className={s.abs} style={{ left: 72, top: 18 }} width="180" height="52" viewBox="0 0 180 52" fill="none">
+            <path
+              className={s.stroke}
+              pathLength={1}
+              d="M4 38 C 18 6, 30 6, 34 30 S 52 46, 60 22 S 78 4, 86 30 S 106 44, 118 20 C 126 8, 134 30, 150 26 L 174 22"
+              stroke="#0F181D"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <Abs x={70} y={74} w={184} h={1.5} style={{ background: "#0F181D", opacity: 0.55 }} />
+          <Abs x={70} y={81} w={184} className={s.after} style={{ textAlign: "center", fontSize: 11.5, fontWeight: 700, color: "#0F181D" }}>
+            Laura Gómez
+          </Abs>
+          <Abs x={70} y={98} w={184} className={s.late} style={{ textAlign: "center", fontSize: 9.5, color: "#4E6872" }}>
+            Profesional en SST · Licencia SST
+          </Abs>
+        </>
+      );
+
+    case "leyenda":
+      return (
+        <>
+          <Card x={40} y={10} w={244} h={112} style={{ padding: 6 }}>
+            <div style={{ height: "100%", border: "1.5px solid #80DCFF", borderRadius: 7, boxSizing: "border-box", padding: "10px 12px" }}>
+              <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: 1, color: "#1C99CA" }}>CERTIFICADO</div>
+              <div className={s.cal} style={{ fontSize: 14, marginTop: 3 }}>
+                Laura Restrepo
+              </div>
+              <span className={s.ln} style={{ marginTop: 7, width: "60%" }} />
+            </div>
+          </Card>
+          <Abs x={60} y={92} w={204} className={s.late} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+            <span className={s.ln} style={{ height: 3, width: "100%", background: "#9FB8C2" }} />
+            <span className={s.ln} style={{ height: 3, width: "64%", background: "#9FB8C2" }} />
+          </Abs>
+          <span className={`${s.chip} ${s.chipOk} ${s.after}`} style={{ left: 178, top: 44 }}>
+            Educación informal
+          </span>
+        </>
+      );
   }
 }
 
