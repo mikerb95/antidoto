@@ -336,7 +336,20 @@ export const REQUISITOS_FUNCIONALES: Modulo[] = [
           "src/app/admin/reporte/certificados/[id]/[companyId]/page.tsx, src/components/report/CertificateSheet.tsx, src/lib/certificate.ts, listCertificates en src/lib/queries.ts",
         notas:
           "Se abre desde la página de la empresa (botón Certificados, visible cuando alguien terminó) y desde los resultados de la actividad. El admin de empresa solo emite los de la suya. No guarda nada: el número sale del id de la participación (hash, no reversible), así que es el mismo cada vez que se reimprime. Los juegos en vivo no emiten certificado porque se juegan con apodo.",
-        relacionados: ["RF-308", "RF-303", "RF-307"],
+        relacionados: ["RF-308", "RF-303", "RF-307", "RF-311"],
+      },
+      {
+        id: "RF-311",
+        titulo: "Datos del emisor y licencia SST en el certificado",
+        descripcion:
+          "El superadmin configura en Ajustes, pestaña Certificado, quién emite los certificados: título por defecto (certificado o constancia de participación), razón social y NIT, la licencia SST (resolución, fecha, entidad, campo de acción y titular), quién firma por Antídoto (nombre, cargo, licencia propia e imagen de firma) y la leyenda legal de educación informal. Todos los certificados los muestran, con una muestra en vivo en la misma pestaña.",
+        prioridad: "alta",
+        estado: "implementado",
+        origen:
+          "src/lib/issuer-config.ts, src/lib/issuer-data.ts, src/lib/issuer-actions.ts, src/components/admin/IssuerEditor.tsx, src/app/marca/emisor/firma/route.ts, tabla issuer_certificate",
+        notas:
+          "Pedido del 2026-12-04. Sin fila en la tabla se usan los datos publicados en antidotocolombia.com (Res. 36081-2026, SDS Bogotá). La licencia va en el pie y escrita en el aro del sello. La leyenda cita el Decreto 1075 de 2015 (educación informal: solo constancia) y sirve como evidencia del SG-SST (Decreto 1072 de 2015, Resolución 0312 de 2019). Pendiente: pedir número de documento al participante, verificación pública por QR y certificado para en vivo y ladrillos.",
+        relacionados: ["RF-310"],
       },
       {
         id: "RF-304",
